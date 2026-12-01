@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZULVAN BANK – Simulasi Bank Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F4EE;--sf:#fff;--tx:#0B1630;--mu:#5C6783;--bd:#E3E0D6;--nv:#0A1A3F;--nv2:#142B63;--gd:#C9A24B;--gd2:#E8CB84;--ok:#1E9E6A;--er:#D6453D;--gl:rgba(255,255,255,.7);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060D22;--sf:#0E1A3A;--tx:#EEF1F8;--mu:#9AA6C4;--bd:#1F2E57;--gl:rgba(14,26,58,.7)}}
+:root[data-theme="dark"]{--bg:#060D22;--sf:#0E1A3A;--tx:#EEF1F8;--mu:#9AA6C4;--bd:#1F2E57;--gl:rgba(14,26,58,.7)}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.btn{border:0;border-radius:12px;padding:11px 20px;font-weight:700;transition:.2s;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.pri{background:linear-gradient(135deg,var(--gd2),var(--gd));color:#1B1405}.pri:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,162,75,.4)}
+.gh{background:transparent;border:1px solid var(--bd);color:var(--tx)}.gh:hover{border-color:var(--gd)}
+.sm{padding:7px 12px;font-size:.85rem}
+nav.top{position:sticky;top:0;z-index:20;background:var(--gl);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--nv2),var(--nv));display:grid;place-items:center;color:var(--gd2);font-style:normal;box-shadow:inset 0 0 0 1px var(--gd)}
+.links{display:flex;gap:4px;margin-left:auto}.links button{background:none;border:0;padding:8px 12px;border-radius:8px;color:var(--mu);font-weight:600}.links button:hover{color:var(--tx)}
+.acts{display:flex;gap:8px}
+@media(max-width:820px){.links{display:none}.acts{margin-left:auto}}
+.hero{background:radial-gradient(900px 500px at 80% 0,rgba(201,162,75,.25),transparent),linear-gradient(160deg,#071230,#0F2459 70%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:80px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.hero p{color:#B9C4E2;margin:18px 0 28px;max-width:46ch}
+.stage{position:relative;height:380px}
+.phone{position:absolute;right:6%;top:0;width:200px;height:370px;border-radius:32px;background:#050A1B;border:6px solid #1B2A55;padding:16px 12px;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:fl 6s ease-in-out infinite}
+.phone b{display:block;font-size:.7rem;color:#9AA6C4;font-weight:500}.phone strong{font-size:1.2rem}
+.phone .bar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--gd),transparent);margin:10px 0}
+.phone .row{display:flex;justify-content:space-between;font-size:.72rem;padding:9px 0;border-top:1px solid #1B2A55;color:#B9C4E2}
+.cc{width:300px;max-width:100%;aspect-ratio:1.586;border-radius:18px;padding:20px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#1A3A85,#0A1A3F 60%,#2A2250);box-shadow:0 20px 50px rgba(5,10,30,.45),inset 0 0 0 1px rgba(232,203,132,.35)}
+.cc:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:-100px;background:radial-gradient(circle,rgba(232,203,132,.4),transparent 70%)}
+.cc .chip{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,var(--gd2),var(--gd));margin:16px 0 14px}
+.cc .no{font-size:1.1rem;letter-spacing:.14em;font-weight:600}.cc small{display:block;font-size:.65rem;opacity:.7}
+.cc .nm{position:absolute;left:20px;bottom:16px;font-size:.85rem;font-weight:600}.cc .ex{position:absolute;right:20px;bottom:16px;font-size:.8rem}
+.cc.fz{filter:grayscale(1) brightness(.7)}
+.hero .cc{position:absolute;left:0;bottom:10px;z-index:2;transform:rotate(-7deg);animation:fl 7s ease-in-out infinite reverse}
+@keyframes fl{50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.stage{height:400px}}
+section.s{padding:72px 0}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.01em;margin-bottom:10px}
+.sub{color:var(--mu);max-width:56ch;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:22px}
+.card h3{font-size:1.02rem;margin:10px 0 4px}.card p{color:var(--mu);font-size:.92rem}
+.ic{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--nv2),var(--nv));color:var(--gd2);display:grid;place-items:center}
+.ic svg{width:22px;height:22px}
+.band{background:var(--nv);color:#fff}.band .sub{color:#B9C4E2}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}.stats b{font-size:2rem;color:var(--gd2);display:block}
+details{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}details p{color:var(--mu);margin-top:8px}
+footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mu);font-size:.85rem}
+.note{background:rgba(201,162,75,.15);border:1px solid var(--gd);border-radius:12px;padding:10px 14px;font-size:.85rem;margin-bottom:16px}
+/* auth */
+.auth{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.auth .side{background:radial-gradient(600px 400px at 70% 10%,rgba(201,162,75,.3),transparent),linear-gradient(160deg,#071230,#0F2459);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.auth .side h2{font-size:2rem}
+.auth form{align-self:center;justify-self:center;width:min(420px,100%);padding:32px 20px}
+@media(max-width:820px){.auth{grid-template-columns:1fr}.auth .side{display:none}}
+label{display:block;font-size:.82rem;font-weight:600;margin:14px 0 6px;color:var(--mu)}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--sf)}
+input:focus,select:focus{border-color:var(--gd);outline:0}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:5px;background:none;border:0;padding:6px 10px;color:var(--mu);font-size:.8rem;font-weight:600}
+.err{color:var(--er);font-size:.8rem;min-height:1em;margin-top:4px}
+/* app */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sb{background:var(--nv);color:#C9D2EC;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.sb .logo{color:#fff;margin:0 8px 18px}
+.sb a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;font-weight:600;font-size:.92rem}
+.sb a svg{width:19px;height:19px;flex:none}.sb a:hover{background:rgba(255,255,255,.07)}
+.sb a.on{background:linear-gradient(135deg,rgba(232,203,132,.25),rgba(232,203,132,.08));color:var(--gd2);box-shadow:inset 3px 0 var(--gd)}
+.main{padding:24px;min-width:0}
+.tb{display:flex;align-items:center;gap:12px;margin-bottom:22px}.tb h1{font-size:1.5rem}.tb .sp{flex:1}
+.view{animation:vi .35s ease}@keyframes vi{from{opacity:0;transform:translateY(10px)}}
+.dg{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}.c6{grid-column:span 6}
+@media(max-width:1000px){.c4,.c5,.c7,.c8,.c6{grid-column:span 12}}
+.bal{background:linear-gradient(135deg,var(--nv2),var(--nv));color:#fff;border:0;position:relative;overflow:hidden}
+.bal:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(232,203,132,.35),transparent 70%)}
+.bal .big{font-size:2rem;font-weight:800;margin:6px 0;letter-spacing:-.01em}.bal small{color:#B9C4E2}
+.tx{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--bd)}.tx:first-of-type{border-top:0}
+.tx .d{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;flex:none}
+.in .d{background:rgba(30,158,106,.15);color:var(--ok)}.out .d{background:rgba(214,69,61,.13);color:var(--er)}
+.tx .m{flex:1;min-width:0}.tx .m b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tx .m span{font-size:.78rem;color:var(--mu)}
+.in .a{color:var(--ok)}.out .a{color:var(--er)}.a{font-weight:700;font-size:.92rem;white-space:nowrap}
+.chart{width:100%;height:190px}.lg{display:flex;gap:16px;font-size:.8rem;color:var(--mu);margin-bottom:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--bd)}
+.tg{width:46px;height:26px;border-radius:13px;background:var(--bd);border:0;position:relative;transition:.2s}.tg:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.tg.on{background:var(--gd)}.tg.on:after{left:23px}
+.mob{display:none}
+@media(max-width:820px){.app{grid-template-columns:1fr}.sb{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;z-index:30;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));overflow-x:auto;border-top:1px solid var(--gd)}.sb .logo,.sb .lo{display:none}.sb a{flex-direction:column;gap:2px;font-size:.62rem;padding:6px 10px;min-width:62px;text-align:center}.sb a.on{box-shadow:none}.main{padding:16px 14px 90px}}
+.ov{position:fixed;inset:0;background:rgba(3,8,24,.65);backdrop-filter:blur(6px);z-index:50;display:grid;place-items:center;padding:20px;animation:vi .2s}
+.md{background:var(--sf);border-radius:20px;padding:26px;width:min(380px,100%);border:1px solid var(--gd)}
+.otp{letter-spacing:.5em;text-align:center;font-size:1.4rem;font-weight:700}
+#toasts{position:fixed;top:16px;right:16px;z-index:99;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 32px)}
+.ts{background:var(--nv);color:#fff;padding:12px 16px;border-radius:12px;border-left:4px solid var(--gd);box-shadow:0 10px 30px rgba(0,0,0,.3);animation:vi .3s;font-size:.9rem}.ts.e{border-color:var(--er)}.ts.o{border-color:var(--ok)}
+.fm{max-width:520px}.tbl{width:100%;overflow-x:auto}
+.pill{font-size:.72rem;padding:3px 9px;border-radius:99px;background:rgba(201,162,75,.2);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="toasts" aria-live="polite"></div>
+<div id="root"></div>
+<script>
+const $=s=>document.querySelector(s),R=$('#root');
+const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',bank:'<path d="M3 21h18M5 10v8M9 10v8M15 10v8M19 10v8M2 10l10-7 10 7z"/>',bill:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',shield:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>',zap:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',out:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const rp=n=>'Rp\u00A0'+Math.round(n).toLocaleString('id-ID');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt=t=>new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+/* ---------- storage ---------- */
+let DB={users:[],ses:null,theme:null};
+try{const x=localStorage.getItem('zb1');if(x)DB=JSON.parse(x)}catch(e){}
+const save=()=>{try{localStorage.setItem('zb1',JSON.stringify(DB))}catch(e){}};
+async function hash(pw,salt){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+pw));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of salt+pw)h=(h*33^c.charCodeAt(0))>>>0;return'f'+h}}
+const rnd=n=>Array.from({length:n},()=>Math.floor(Math.random()*10)).join('');
+const salt=()=>rnd(12);
+const me=()=>DB.users.find(u=>u.id===DB.ses);
+const day=n=>Date.now()-n*864e5;
+async function mk(name,email,phone,pw){const s=salt();return{id:'u'+Date.now()+rnd(3),name,email,phone,salt:s,hash:await hash(pw,s),acc:[{no:'88'+rnd(8),type:'Tabungan Zulvan',bal:0}],tx:[],ntf:[],card:{no:'4'+rnd(15),cvv:rnd(3),ex:'12/30',frozen:false,online:true,limit:5000000,show:false}}}
+function note(u,t){u.ntf.unshift({t,at:Date.now()})}
+function addTx(u,o){u.tx.unshift({id:rnd(8),at:o.at||Date.now(),...o})}
+async function seed(){if(DB.users.some(u=>u.email==='demo@zulvanbank.id'))return;const u=await mk('Zulvan Pratama','demo@zulvanbank.id','081200001111','Demo@1234');u.acc[0].no='8800123456';u.acc[0].bal=18750000;
+[[1,'in','Gaji Bulanan',9500000],[2,'out','Belanja Supermarket',420000],[4,'out','Tagihan Listrik PLN',385000],[6,'in','Transfer dari Rina',750000],[9,'out','Pulsa Telkomsel',100000],[15,'out','Langganan Streaming',65000],[33,'in','Gaji Bulanan',9500000],[36,'out','Sewa Apartemen',3200000],[62,'in','Gaji Bulanan',9500000],[65,'out','Belanja Online',890000],[95,'in','Gaji Bulanan',9500000],[98,'out','Cicilan Motor',1800000],[125,'in','Gaji Bulanan',9500000],[128,'out','Liburan',2400000],[155,'in','Bonus Proyek',3000000],[158,'out','Asuransi',1200000]].forEach(([d,k,n,a])=>addTx(u,{at:day(d),k,n,a}));
+note(u,'Selamat datang di ZULVAN BANK. Ini adalah akun demo simulasi.');note(u,'Gaji bulanan masuk '+rp(9500000));DB.users.push(u);save()}
+/* ---------- ui helpers ---------- */
+function toast(t,k=''){const d=document.createElement('div');d.className='ts '+k;d.textContent=t;$('#toasts').append(d);setTimeout(()=>d.remove(),4500)}
+function theme(){const t=DB.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;return t}
+function flip(){DB.theme=theme()==='dark'?'light':'dark';save();theme();if(go.cur!=='home')go()}
+function otp(cb){const code=rnd(6);const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="md"><h2 style="font-size:1.25rem">Verifikasi OTP</h2><p style="color:var(--mu);font-size:.88rem;margin:6px 0 14px">Masukkan 6 digit kode yang dikirim ke ponsel Anda. Simulasi: kode muncul di notifikasi.</p><input class="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Kode OTP"><div class="err"></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn gh" style="flex:1" data-c>Batal</button><button class="btn pri" style="flex:1" data-o>Verifikasi</button></div></div>`;document.body.append(o);const i=o.querySelector('input');i.focus();
+toast('Kode OTP demo Anda: '+code,'o');
+o.querySelector('[data-c]').onclick=()=>o.remove();
+o.querySelector('[data-o]').onclick=()=>{if(i.value===code){o.remove();cb()}else o.querySelector('.err').textContent='Kode salah. Periksa kembali 6 digit kode.'}}
+const pwf=(n,l='Kata sandi')=>`<label>${l}</label><div class="pw"><input name="${n}" type="password" autocomplete="off"><button type="button" onclick="const i=this.previousElementSibling;i.type=i.type=='password'?'text':'password';this.textContent=i.type=='password'?'Tampilkan':'Sembunyikan'">Tampilkan</button></div>`;
+const logo=()=>`<a class="logo" href="#home"><i>Z</i>ZULVAN BANK</a>`;
+/* ---------- landing ---------- */
+const FT=[['shield','Keamanan Berlapis','Kata sandi di-hash, verifikasi OTP, dan validasi setiap transaksi.'],['zap','Transaksi Instan','Transfer antar rekening Zulvan tanpa biaya dan tanpa menunggu.'],['globe','Akses 24 Jam','Kelola uang dari ponsel, tablet, atau komputer kapan saja.'],['card','Kartu Virtual','Bekukan, atur limit, dan lihat kartu debit Anda dalam satu ketukan.']];
+const SV=[['send','Transfer','Antar rekening dan antarbank dengan konfirmasi OTP.'],['bill','Pembayaran Tagihan','Listrik, air, internet, dan BPJS.'],['phone','Pulsa & Paket Data','Isi ulang untuk semua operator.'],['plus','Buka Rekening','Tabungan, Giro, dan Deposito baru dalam hitungan detik.']];
+function landing(){const gl=(a)=>a.map(([i,t,p])=>`<div class="card"><div class="ic">${ic(i)}</div><h3>${t}</h3><p>${p}</p></div>`).join('');
+return`<nav class="top"><div class="wrap">${logo()}<div class="links">${[['home','Beranda'],['tentang','Tentang Kami'],['layanan','Layanan'],['produk','Produk'],['bantuan','Bantuan']].map(([i,t])=>`<button onclick="sc('${i}')">${t}</button>`).join('')}</div><div class="acts"><button class="btn gh sm" onclick="flip()" aria-label="Mode gelap">◐</button><a class="btn gh sm" href="#login">Masuk</a><a class="btn pri sm" href="#daftar">Daftar</a></div></div></nav>
+<header class="hero" id="home"><div class="wrap"><div><h1>Masa Depan Keuangan Ada di Genggaman Anda.</h1><p>ZULVAN BANK menghadirkan perbankan digital yang tenang, cepat, dan aman. Prototipe simulasi untuk pembelajaran dan demonstrasi.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="#daftar">Buka rekening gratis</a><a class="btn gh" style="color:#fff;border-color:rgba(255,255,255,.3)" href="#login" onclick="DB.demo=1">Coba akun demo</a></div></div>
+<div class="stage"><div class="phone" style="--r:0deg"><b>Total saldo</b><strong>Rp 18.750.000</strong><div class="bar"></div><div class="row"><span>Gaji</span><span style="color:#5EE0A8">+9,5 jt</span></div><div class="row"><span>PLN</span><span style="color:#FF8A82">−385 rb</span></div><div class="row"><span>Pulsa</span><span style="color:#FF8A82">−100 rb</span></div></div>${card({no:'4821903355127740',ex:'12/30'},'Zulvan Pratama')}</div></div></header>
+<section class="s" id="keunggulan"><div class="wrap"><h2>Dirancang untuk rasa percaya</h2><p class="sub">Setiap detail dibuat agar mengelola uang terasa sederhana.</p><div class="grid">${gl(FT)}</div></div></section>
+<section class="s band" id="tentang"><div class="wrap"><h2>Tentang Kami</h2><p class="sub">ZULVAN BANK adalah konsep bank digital yang memadukan kesederhanaan aplikasi modern dengan ketelitian perbankan klasik. Proyek ini hanya simulasi: tidak ada uang sungguhan yang diproses.</p><div class="stats"><div><b>24/7</b>Akses layanan</div><div><b>0</b>Biaya antar rekening</div><div><b>256-bit</b>Hash SHA-256</div><div><b>100%</b>Simulasi</div></div></div></section>
+<section class="s" id="layanan"><div class="wrap"><h2>Layanan</h2><p class="sub">Semua kebutuhan harian Anda di satu tempat.</p><div class="grid">${gl(SV)}</div></div></section>
+<section class="s" id="produk" style="padding-top:0"><div class="wrap"><h2>Produk</h2><p class="sub">Pilih rekening yang sesuai tujuan Anda.</p><div class="grid"><div class="card"><span class="pill">Populer</span><h3>Tabungan Zulvan</h3><p>Setoran awal Rp0, tanpa biaya bulanan, dengan kartu debit virtual.</p></div><div class="card"><h3>Giro Zulvan Bisnis</h3><p>Untuk arus kas usaha dengan mutasi lengkap.</p></div><div class="card"><h3>Deposito Zulvan Emas</h3><p>Simpanan berjangka dengan bunga simulasi 5,5% per tahun.</p></div></div></div></section>
+<section class="s" id="bantuan" style="padding-top:0"><div class="wrap" style="max-width:760px"><h2>Bantuan</h2><details><summary>Apakah ini bank sungguhan?</summary><p>Bukan. ZULVAN BANK adalah prototipe untuk pembelajaran. Tidak ada uang asli atau sistem pembayaran nyata yang terhubung.</p></details><details><summary>Bagaimana cara mencoba?</summary><p>Masuk dengan akun demo: demo@zulvanbank.id, kata sandi Demo@1234. Atau daftar akun baru, lalu isi saldo lewat menu Buka Rekening.</p></details><details><summary>Di mana kode OTP?</summary><p>Karena simulasi, kode OTP ditampilkan sebagai notifikasi di layar.</p></details></div></section>
+<footer><div class="wrap">© 2026 ZULVAN BANK. Prototipe simulasi, bukan lembaga keuangan berizin.</div></footer>`}
+function sc(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function card(c,name,fz){const n=c.no.replace(/(.{4})/g,'$1 ').trim();return`<div class="cc ${fz?'fz':''}"><small>ZULVAN BANK Debit</small><div class="chip"></div><div class="no">${n}</div><div class="nm">${esc(name).toUpperCase()}</div><div class="ex">${c.ex}</div></div>`}
+/* ---------- auth ---------- */
+function authView(reg){const f=reg?`<label>Nama lengkap</label><input name="name" autocomplete="name"><div class="err" data-e="name"></div><label>Nomor ponsel</label><input name="phone" inputmode="tel" placeholder="08xxxxxxxxxx"><div class="err" data-e="phone"></div><label>Email</label><input name="email" type="email" autocomplete="email"><div class="err" data-e="email"></div>`+pwf('pw')+`<div class="err" data-e="pw"></div>`+pwf('pw2','Ulangi kata sandi')+`<div class="err" data-e="pw2"></div>`:`<label>Email atau nomor rekening</label><input name="id" autocomplete="username" ${DB.demo?'value="demo@zulvanbank.id"':''}><div class="err" data-e="id"></div>`+pwf('pw')+`<div class="err" data-e="pw"></div>`;
+return`<div class="auth"><div class="side">${logo().replace('class="logo"','class="logo" style="color:#fff"')}<div><h2>Masa Depan Keuangan Ada di Genggaman Anda.</h2><p style="color:#B9C4E2;margin-top:10px">Masuk untuk melihat saldo, mengirim uang, dan mengelola kartu.</p></div><div style="max-width:300px">${card({no:'4821903355127740',ex:'12/30'},'Zulvan Bank')}</div></div>
+<form onsubmit="return reg?doReg(this):doLogin(this)" novalidate><div class="logo" style="margin-bottom:18px"><i>Z</i>ZULVAN BANK</div><h2 style="font-size:1.6rem">${reg?'Buat akun baru':'Selamat datang kembali'}</h2><div class="note" style="margin-top:12px">Simulasi. Jangan masukkan data pribadi sungguhan.${reg?'':' Demo: demo@zulvanbank.id / Demo@1234'}</div>${f}<button class="btn pri" style="width:100%;margin-top:18px">${reg?'Daftar':'Masuk'}</button><p style="text-align:center;margin-top:16px;color:var(--mu);font-size:.9rem">${reg?'Sudah punya akun? <a href="#login" style="color:var(--gd);font-weight:700">Masuk</a>':'Belum punya akun? <a href="#daftar" style="color:var(--gd);font-weight:700">Daftar</a>'} · <a href="#home">Beranda</a></p></form></div>`}
+let reg=false;
+function errs(f,o){f.querySelectorAll('[data-e]').forEach(e=>e.textContent=o[e.dataset.e]||'');return Object.keys(o).length>0}
+async function doLogin(f){const d=Object.fromEntries(new FormData(f)),o={};const id=(d.id||'').trim().toLowerCase();if(!id)o.id='Isi email atau nomor rekening.';if(!d.pw)o.pw='Isi kata sandi.';if(errs(f,o))return false;
+const u=DB.users.find(x=>x.email===id||x.acc.some(a=>a.no===id));if(!u||await hash(d.pw,u.salt)!==u.hash){errs(f,{pw:'Email/rekening atau kata sandi salah.'});return false}
+otp(()=>{DB.ses=u.id;DB.demo=0;save();toast('Selamat datang, '+u.name.split(' ')[0]+'!','o');location.hash='#dash'});return false}
+async function doReg(f){const d=Object.fromEntries(new FormData(f)),o={};d.email=(d.email||'').trim().toLowerCase();
+if((d.name||'').trim().length<3)o.name='Nama minimal 3 karakter.';if(!/^08\d{8,11}$/.test(d.phone||''))o.phone='Gunakan format 08xxxxxxxxxx.';if(!/^\S+@\S+\.\S+$/.test(d.email))o.email='Format email tidak valid.';else if(DB.users.some(x=>x.email===d.email))o.email='Email sudah terdaftar.';
+if(!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(d.pw||''))o.pw='Minimal 8 karakter dengan huruf dan angka.';if(d.pw!==d.pw2)o.pw2='Kata sandi tidak sama.';if(errs(f,o))return false;
+const u=await mk(d.name.trim(),d.email,d.phone,d.pw);note(u,'Akun berhasil dibuat. Nomor rekening Anda '+u.acc[0].no);otp(()=>{DB.users.push(u);DB.ses=u.id;save();toast('Akun berhasil dibuat','o');location.hash='#dash'});return false}
+/* ---------- dashboard ---------- */
+const NAV=[['dash','home','Ringkasan'],['transfer','send','Transfer'],['bank','bank','Antarbank'],['tagihan','bill','Tagihan'],['pulsa','phone','Pulsa'],['mutasi','list','Mutasi'],['kartu','card','Kartu'],['rekening','plus','Rekening'],['profil','user','Profil']];
+const tot=u=>u.acc.reduce((s,a)=>s+a.bal,0);
+function shell(u,v,body){const t=NAV.find(n=>n[0]===v);return`<div class="app"><aside class="sb">${logo()}${NAV.map(([i,c,l])=>`<a href="#${i}" class="${i===v?'on':''}">${ic(c)}<span>${l}</span></a>`).join('')}<a href="#" onclick="DB.ses=null;save();location.hash='#home';return false" class="lo" style="margin-top:auto">${ic('out')}<span>Keluar</span></a></aside><main class="main"><div class="tb"><h1>${t[2]}</h1><div class="sp"></div><button class="btn gh sm" onclick="flip()" aria-label="Mode gelap">◐</button><a class="btn gh sm" href="#" onclick="DB.ses=null;save();location.hash='#home';return false">Keluar</a></div><div class="view">${body}</div></main></div>`}
+const txRow=t=>`<div class="tx ${t.k}"><div class="d">${t.k==='in'?'↓':'↑'}</div><div class="m"><b>${esc(t.n)}</b><span>${dt(t.at)} · ${t.id}</span></div><div class="a">${t.k==='in'?'+':'−'}${rp(t.a)}</div></div>`;
+function chart(u){const m=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);m.push({y:d.getFullYear(),m:d.getMonth(),i:0,o:0,l:d.toLocaleDateString('id-ID',{month:'short'})})}
+u.tx.forEach(t=>{const d=new Date(t.at),x=m.find(z=>z.y===d.getFullYear()&&z.m===d.getMonth());if(x)x[t.k==='in'?'i':'o']+=t.a});const mx=Math.max(1,...m.map(x=>Math.max(x.i,x.o)));
+return`<div class="lg"><span><i style="background:var(--ok)"></i>Pemasukan</span><span><i style="background:var(--er)"></i>Pengeluaran</span></div><svg class="chart" viewBox="0 0 360 190" role="img" aria-label="Grafik pemasukan dan pengeluaran 6 bulan">${m.map((x,k)=>{const X=k*60+10,h1=x.i/mx*140,h2=x.o/mx*140;return`<rect x="${X}" y="${150-h1}" width="20" height="${h1}" rx="4" fill="var(--ok)"><title>${x.l} masuk ${rp(x.i)}</title></rect><rect x="${X+24}" y="${150-h2}" width="20" height="${h2}" rx="4" fill="var(--er)"><title>${x.l} keluar ${rp(x.o)}</title></rect><text x="${X+22}" y="172" text-anchor="middle" font-size="11" fill="var(--mu)">${x.l}</text>`}).join('')}</svg>`}
+function V_dash(u){const a=u.acc[0],inn=u.tx.filter(t=>t.k==='in').reduce((s,t)=>s+t.a,0),out=u.tx.filter(t=>t.k==='out').reduce((s,t)=>s+t.a,0);
+return`<div class="dg"><div class="card bal c7"><small>Halo, ${esc(u.name)}</small><div class="big">${rp(tot(u))}</div><small>Total saldo semua rekening</small><div style="margin-top:14px;display:flex;gap:24px;flex-wrap:wrap"><div><small>Nomor rekening</small><div style="font-weight:700;letter-spacing:.06em">${a.no}</div></div><div><small>Total masuk</small><div style="font-weight:700">${rp(inn)}</div></div><div><small>Total keluar</small><div style="font-weight:700">${rp(out)}</div></div></div></div>
+<div class="c5" style="display:grid;place-items:center">${card(u.card,u.name,u.card.frozen)}</div>
+<div class="card c7"><h3>Pemasukan &amp; pengeluaran</h3>${chart(u)}</div>
+<div class="card c5"><h3>Notifikasi</h3>${u.ntf.slice(0,5).map(n=>`<div class="tx"><div class="m"><b style="white-space:normal;font-weight:600">${esc(n.t)}</b><span>${dt(n.at)}</span></div></div>`).join('')||'<p>Belum ada notifikasi.</p>'}</div>
+<div class="card c12"><h3>Transaksi terakhir</h3>${u.tx.slice(0,6).map(txRow).join('')||'<p style="margin-top:8px">Belum ada transaksi. Isi saldo lewat menu Rekening, lalu coba kirim uang.</p>'}</div></div>`}
+const accSel=(u,n='from')=>`<label>Dari rekening</label><select name="${n}">${u.acc.map((a,i)=>`<option value="${i}">${a.type} · ${a.no} · ${rp(a.bal)}</option>`).join('')}</select>`;
+const amt=`<label>Nominal (Rp)</label><input name="amt" inputmode="numeric" placeholder="50000"><div class="err" data-e="amt"></div>`;
+const form=(body,fn,btn)=>`<form class="card fm" onsubmit="return ${fn}(this)" novalidate>${body}<button class="btn pri" style="margin-top:18px;width:100%">${btn}</button></form>`;
+function V_transfer(u){return form(accSel(u)+`<label>Nomor rekening tujuan (ZULVAN BANK)</label><input name="to" inputmode="numeric"><div class="err" data-e="to"></div>`+amt+`<label>Catatan</label><input name="nt" maxlength="40">`,'doTr','Lanjut ke verifikasi')}
+const BANKS=['BCA','Mandiri','BNI','BRI','CIMB Niaga','Permata'];
+function V_bank(u){return form(accSel(u)+`<label>Bank tujuan</label><select name="bk">${BANKS.map(b=>`<option>${b}</option>`).join('')}</select><label>Nomor rekening tujuan</label><input name="to" inputmode="numeric"><div class="err" data-e="to"></div>`+amt+`<p style="color:var(--mu);font-size:.82rem;margin-top:8px">Biaya transfer antarbank: ${rp(6500)}</p>`,'doBk','Lanjut ke verifikasi')}
+function V_tagihan(u){return form(accSel(u)+`<label>Jenis tagihan</label><select name="ty"><option>Listrik PLN</option><option>Air PDAM</option><option>Internet</option><option>BPJS Kesehatan</option></select><label>ID pelanggan</label><input name="cid" inputmode="numeric" placeholder="12 digit"><div class="err" data-e="cid"></div><p style="color:var(--mu);font-size:.82rem;margin-top:8px">Nominal tagihan dihitung otomatis dari ID pelanggan (simulasi).</p>`,'doBill','Cek &amp; bayar tagihan')}
+function V_pulsa(u){return form(accSel(u)+`<label>Nomor ponsel</label><input name="hp" inputmode="tel" placeholder="08xxxxxxxxxx"><div class="err" data-e="hp"></div><label>Jenis</label><select name="ty"><option>Pulsa</option><option>Paket Data</option></select><label>Nominal</label><select name="amt">${[10000,25000,50000,100000,200000].map(n=>`<option value="${n}">${rp(n)}</option>`).join('')}</select>`,'doPulsa','Beli sekarang')}
+let mf={k:'',q:''};
+function V_mutasi(u){const L=u.tx.filter(t=>(!mf.k||t.k===mf.k)&&t.n.toLowerCase().includes(mf.q));return`<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"><input placeholder="Cari transaksi" value="${esc(mf.q)}" oninput="mf.q=this.value.toLowerCase();rf('#ml')" style="flex:1;min-width:160px"><select style="width:auto" onchange="mf.k=this.value;rf('#ml')"><option value="">Semua</option><option value="in" ${mf.k==='in'?'selected':''}>Masuk</option><option value="out" ${mf.k==='out'?'selected':''}>Keluar</option></select></div><div id="ml">${ml(u)}</div></div>`}
+const ml=u=>{const L=u.tx.filter(t=>(!mf.k||t.k===mf.k)&&t.n.toLowerCase().includes(mf.q));return L.map(txRow).join('')||'<p>Tidak ada transaksi yang cocok.</p>'};
+function rf(s){const u=me();$(s).innerHTML=ml(u);$(s).previousElementSibling}
+function V_kartu(u){const c=u.card,n=c.show?c.no.replace(/(.{4})/g,'$1 ').trim():'•••• •••• •••• '+c.no.slice(-4);
+const tgl=(k,l,d)=>`<div class="sw"><div><b>${l}</b><div style="color:var(--mu);font-size:.82rem">${d}</div></div><button class="tg ${c[k]?'on':''}" role="switch" aria-checked="${c[k]}" aria-label="${l}" onclick="ct('${k}')"></button></div>`;
+return`<div class="dg"><div class="c5" style="display:grid;gap:12px;align-content:start;justify-items:start">${card(c,u.name,c.frozen)}<div style="font-size:.85rem;color:var(--mu)">Nomor: <b style="color:var(--tx)">${n}</b>${c.show?' · CVV '+c.cvv:''}</div><button class="btn gh sm" onclick="ct('show')">${c.show?'Sembunyikan':'Tampilkan'} detail</button></div><div class="card c7">${tgl('frozen','Bekukan kartu','Blokir sementara semua transaksi kartu.')}${tgl('online','Transaksi online','Izinkan pembayaran e-commerce.')}<div class="sw"><div><b>Limit harian</b></div><select style="width:auto" onchange="ct('limit',+this.value)">${[1e6,2.5e6,5e6,1e7,2e7].map(n=>`<option value="${n}" ${n===c.limit?'selected':''}>${rp(n)}</option>`).join('')}</select></div></div></div>`}
+function V_rekening(u){return`<div class="dg"><div class="c6"><div class="card">${u.acc.map(a=>`<div class="tx"><div class="m"><b>${a.type}</b><span>${a.no}</span></div><div class="a">${rp(a.bal)}</div></div>`).join('')}</div></div><div class="c6">`+form(`<label>Jenis rekening</label><select name="ty"><option>Tabungan Zulvan</option><option>Giro Zulvan Bisnis</option><option>Deposito Zulvan Emas</option></select><label>Setoran awal dari rekening utama (Rp)</label><input name="amt" inputmode="numeric" placeholder="0"><div class="err" data-e="amt"></div><div class="note" style="margin-top:14px">Simulasi: pilih &ldquo;Top up saldo demo&rdquo; di bawah untuk mengisi saldo uang mainan.</div>`,'doOpen','Buka rekening')+`<button class="btn gh" style="margin-top:10px;width:100%" onclick="topup()">Top up saldo demo ${rp(1000000)}</button></div></div>`}
+function V_profil(u){return`<div class="dg"><div class="c6">`+form(`<label>Nama lengkap</label><input name="name" value="${esc(u.name)}"><div class="err" data-e="name"></div><label>Nomor ponsel</label><input name="phone" value="${esc(u.phone)}"><div class="err" data-e="phone"></div><label>Email</label><input value="${esc(u.email)}" disabled>`,'doProf','Simpan perubahan')+`</div><div class="c6">`+form(pwf('old','Kata sandi lama')+`<div class="err" data-e="old"></div>`+pwf('pw','Kata sandi baru')+`<div class="err" data-e="pw"></div>`,'doPw','Ubah kata sandi')+`<div class="sw card" style="margin-top:12px"><b>Mode gelap</b><button class="tg ${theme()==='dark'?'on':''}" role="switch" aria-label="Mode gelap" onclick="flip()"></button></div></div></div>`}
+/* ---------- actions (validasi dijalankan di "server" tiruan) ---------- */
+const V={};const num=s=>parseInt(String(s||'').replace(/\D/g,''),10)||0;
+function pay(u,f,total,name,after){const a=u.acc[+f.from||0];if(total<=0){return'Nominal harus lebih dari 0.'}if(a.bal<total)return'Saldo tidak cukup. Saldo tersedia '+rp(a.bal)+'.';if(u.card.frozen&&0)return'';
+otp(()=>{const x=me(),ac=x.acc[+f.from||0];if(ac.bal<total){toast('Saldo tidak cukup','e');return}ac.bal-=total;addTx(x,{k:'out',n:name,a:total});after&&after(x);note(x,name+' berhasil: '+rp(total));save();toast(name+' berhasil: '+rp(total),'o');go()});return''}
+function doTr(f){const u=me(),d=Object.fromEntries(new FormData(f)),a=num(d.amt),o={};const to=u.acc.find(x=>x.no===d.to.trim());if(to&&to===u.acc[+d.from])o.to='Rekening tujuan tidak boleh sama dengan asal.';
+const tu=DB.users.find(x=>x.acc.some(y=>y.no===d.to.trim()));if(!tu)o.to='Rekening tujuan tidak ditemukan.';if(a<10000)o.amt='Minimal transfer Rp 10.000.';if(!o.to&&!o.amt){const m=pay(u,d,a,'Transfer ke '+tu.name.split(' ')[0],()=>{const r=DB.users.find(x=>x.id===tu.id);r.acc.find(y=>y.no===d.to.trim()).bal+=a;addTx(r,{k:'in',n:'Transfer dari '+u.name.split(' ')[0],a});note(r,'Dana masuk '+rp(a)+' dari '+u.name)});if(m)o.amt=m}errs(f,o);return false}
+function doBk(f){const u=me(),d=Object.fromEntries(new FormData(f)),a=num(d.amt),o={};if(!/^\d{8,16}$/.test(d.to.trim()))o.to='Nomor rekening 8–16 digit.';if(a<10000)o.amt='Minimal transfer Rp 10.000.';if(!o.to&&!o.amt){const m=pay(u,d,a+6500,'Transfer '+d.bk+' '+d.to.slice(-4));if(m)o.amt=m}errs(f,o);return false}
+function doBill(f){const u=me(),d=Object.fromEntries(new FormData(f)),o={};if(!/^\d{8,14}$/.test(d.cid.trim()))o.cid='ID pelanggan 8–14 digit.';if(!o.cid){const a=50000+(num(d.cid)%450)*1000;if(confirm(d.ty+' atas ID '+d.cid+' sebesar '+rp(a)+'. Bayar sekarang?')){const m=pay(u,d,a,'Tagihan '+d.ty);if(m)o.cid=m}}errs(f,o);return false}
+function doPulsa(f){const u=me(),d=Object.fromEntries(new FormData(f)),o={};if(!/^08\d{8,11}$/.test(d.hp.trim()))o.hp='Gunakan format 08xxxxxxxxxx.';if(!o.hp){const m=pay(u,d,+d.amt,d.ty+' '+d.hp.slice(-4));if(m)o.hp=m}errs(f,o);return false}
+function doOpen(f){const u=me(),d=Object.fromEntries(new FormData(f)),a=num(d.amt),o={};if(a<0||a>u.acc[0].bal)o.amt='Setoran awal melebihi saldo rekening utama.';if(errs(f,o))return false;otp(()=>{const x=me();x.acc[0].bal-=a;x.acc.push({no:'88'+rnd(8),type:d.ty,bal:a});if(a)addTx(x,{k:'out',n:'Setoran awal '+d.ty,a});note(x,'Rekening '+d.ty+' berhasil dibuka');save();toast('Rekening baru berhasil dibuka','o');go()});return false}
+function topup(){const u=me();u.acc[0].bal+=1e6;addTx(u,{k:'in',n:'Top up saldo demo',a:1e6});note(u,'Top up demo '+rp(1e6));save();toast('Saldo demo bertambah '+rp(1e6),'o');go()}
+function ct(k,v){const c=me().card;c[k]=v===undefined?!c[k]:v;if(k==='frozen')toast(c.frozen?'Kartu dibekukan':'Kartu aktif kembali','o');save();go()}
+function doProf(f){const u=me(),d=Object.fromEntries(new FormData(f)),o={};if(d.name.trim().length<3)o.name='Nama minimal 3 karakter.';if(!/^08\d{8,11}$/.test(d.phone))o.phone='Gunakan format 08xxxxxxxxxx.';if(!errs(f,o)){u.name=d.name.trim();u.phone=d.phone;save();toast('Profil diperbarui','o')}return false}
+async function doPw(f){const u=me(),d=Object.fromEntries(new FormData(f)),o={};if(await hash(d.old,u.salt)!==u.hash)o.old='Kata sandi lama salah.';if(!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(d.pw))o.pw='Minimal 8 karakter dengan huruf dan angka.';if(!errs(f,o)){otp(async()=>{const x=me();x.salt=salt();x.hash=await hash(d.pw,x.salt);save();toast('Kata sandi diubah','o');f.reset()})}return false}
+/* ---------- router ---------- */
+const VIEWS={dash:V_dash,transfer:V_transfer,bank:V_bank,tagihan:V_tagihan,pulsa:V_pulsa,mutasi:V_mutasi,kartu:V_kartu,rekening:V_rekening,profil:V_profil};
+function go(){const h=(location.hash||'#home').slice(1);go.cur=h;theme();const u=me();
+if(VIEWS[h]){if(!u){location.hash='#login';return}R.innerHTML=shell(u,h,VIEWS[h](u));window.scrollTo(0,0);return}
+if(h==='login'||h==='daftar'){if(u){location.hash='#dash';return}reg=h==='daftar';R.innerHTML=`<div class="view">${authView(reg)}</div>`;window.scrollTo(0,0);return}
+R.innerHTML=`<div class="view">${landing()}</div>`}
+addEventListener('hashchange',()=>{go()});
+seed().then(go);
+</script>
+</body>
+</html>
